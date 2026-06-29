@@ -1,0 +1,1315 @@
+<!--
+============================================================
+GITHUB PAGES DEPLOYMENT INSTRUCTIONS
+============================================================
+1. Create a new GitHub repository (e.g., username.github.io
+   or any repo name with GitHub Pages enabled).
+2. Save this entire file as index.html in the root of the
+   repository (or in the /docs folder if configured that way).
+3. Go to Settings > Pages in your GitHub repo.
+4. Under "Source", select "Deploy from a branch" and choose
+   the branch (main or master) and folder (root or /docs).
+5. Click Save. Your site will be live at:
+   https://<username>.github.io/<repo-name>/
+6. To use a custom domain, add a CNAME file and configure
+   the custom domain in Settings > Pages.
+7. Replace placeholder name "Alex Chen" with your own name.
+8. Replace the resume.pdf link with your actual resume file.
+9. Update project details, skills, and copy as needed.
+10. No build step, no npm install, no bundler — just commit
+    and push. The site works by opening index.html directly
+    in any browser.
+============================================================
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Test Automation Architect — Alex Chen. Designing scalable test frameworks, CI/CD quality gates, and shift-left testing strategies for engineering orgs.">
+    <meta name="theme-color" content="#0D1117">
+    <title>Alex Chen — Test Automation Architect</title>
+
+    <!-- Google Fonts: JetBrains Mono + Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ============================================================
+           CSS CUSTOM PROPERTIES (Design Tokens)
+           ============================================================ */
+        :root {
+            --bg: #0D1117;
+            --surface: #161B22;
+            --border: #30363D;
+            --text: #E6EDF3;
+            --muted: #8B949E;
+            --accent: #3FB950;
+            --accent-dim: #1A4D2A;
+            --amber: #D29922;
+            --white: #FFFFFF;
+            --font-mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --max-width: 1100px;
+            --nav-height: 60px;
+            --radius: 8px;
+            --radius-sm: 4px;
+            --transition: 180ms ease;
+        }
+
+        /* ============================================================
+           RESET & BASE
+           ============================================================ */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: var(--font-body);
+            font-size: 14px;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-top: var(--nav-height);
+        }
+
+        /* Focus states for keyboard navigation */
+        :focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+            border-radius: var(--radius-sm);
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            transition: color var(--transition);
+        }
+        a:hover {
+            color: #4cd964;
+            text-decoration: underline;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* ============================================================
+           TYPOGRAPHY
+           ============================================================ */
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: var(--font-mono);
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+        h1 {
+            font-size: clamp(36px, 6vw, 56px);
+            letter-spacing: -0.03em;
+        }
+        h2 {
+            font-size: 28px;
+            margin-bottom: 0.6em;
+        }
+        h3 {
+            font-size: 18px;
+        }
+        .section-title {
+            font-family: var(--font-mono);
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 1.2rem;
+            letter-spacing: -0.02em;
+        }
+        .section-title::before {
+            content: '# ';
+            color: var(--accent);
+            font-weight: 400;
+        }
+        .meta {
+            font-size: 12px;
+            color: var(--muted);
+            font-family: var(--font-mono);
+            letter-spacing: 0.02em;
+        }
+        .body-text {
+            font-size: 14px;
+            color: var(--text);
+            line-height: 1.7;
+        }
+        .body-text strong {
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        /* ============================================================
+           LAYOUT
+           ============================================================ */
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        section {
+            padding: 80px 0;
+            scroll-margin-top: var(--nav-height);
+        }
+        .section-label {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+
+        /* ============================================================
+           NAVIGATION
+           ============================================================ */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background-color: rgba(13, 17, 23, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            height: var(--nav-height);
+            display: flex;
+            align-items: center;
+        }
+        .nav .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+        .nav-logo {
+            font-family: var(--font-mono);
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--accent);
+            letter-spacing: -0.02em;
+            white-space: nowrap;
+        }
+        .nav-logo span {
+            color: var(--text);
+            font-weight: 400;
+        }
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+            align-items: center;
+        }
+        .nav-links a {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            color: var(--muted);
+            transition: color var(--transition);
+            letter-spacing: 0.01em;
+            white-space: nowrap;
+        }
+        .nav-links a:hover,
+        .nav-links a:focus {
+            color: var(--text);
+            text-decoration: none;
+        }
+        .nav-links a.nav-active {
+            color: var(--accent);
+        }
+
+        /* Hamburger */
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            z-index: 1001;
+            flex-direction: column;
+            gap: 5px;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-sm);
+        }
+        .hamburger span {
+            display: block;
+            width: 22px;
+            height: 2px;
+            background: var(--text);
+            border-radius: 2px;
+            transition: all 0.25s ease;
+            transform-origin: center;
+        }
+        .hamburger[aria-expanded="true"] span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+        .hamburger[aria-expanded="true"] span:nth-child(2) {
+            opacity: 0;
+            transform: scaleX(0);
+        }
+        .hamburger[aria-expanded="true"] span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+        /* Mobile nav */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+            .nav-links {
+                position: fixed;
+                top: var(--nav-height);
+                left: 0;
+                right: 0;
+                background: var(--surface);
+                border-bottom: 1px solid var(--border);
+                flex-direction: column;
+                gap: 0;
+                padding: 0;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.35s ease, padding 0.35s ease;
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+            }
+            .nav-links.nav-open {
+                max-height: 400px;
+                padding: 12px 0;
+            }
+            .nav-links li {
+                width: 100%;
+            }
+            .nav-links a {
+                display: block;
+                padding: 14px 24px;
+                font-size: 15px;
+                border-bottom: 1px solid rgba(48, 54, 61, 0.5);
+            }
+            .nav-links li:last-child a {
+                border-bottom: none;
+            }
+        }
+
+        /* ============================================================
+           HERO SECTION
+           ============================================================ */
+        .hero {
+            min-height: calc(100vh - var(--nav-height));
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.35;
+            background-image:
+                radial-gradient(circle, rgba(48, 54, 61, 0.55) 1px, transparent 1px),
+                linear-gradient(rgba(48, 54, 61, 0.18) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(48, 54, 61, 0.18) 1px, transparent 1px);
+            background-size: 50px 50px, 50px 50px, 50px 50px;
+            background-position: 0 0, 0 0, 0 0;
+            mask-image: radial-gradient(ellipse at 60% 50%, black 40%, transparent 70%);
+            -webkit-mask-image: radial-gradient(ellipse at 60% 50%, black 40%, transparent 70%);
+        }
+        .hero .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+            width: 100%;
+        }
+        .hero-content h1 {
+            font-family: var(--font-mono);
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 4px;
+            line-height: 1.05;
+        }
+        .hero-content .hero-title {
+            font-family: var(--font-mono);
+            font-size: clamp(14px, 2vw, 17px);
+            color: var(--muted);
+            font-weight: 400;
+            letter-spacing: 0.02em;
+            margin-bottom: 16px;
+        }
+        .hero-content .hero-tagline {
+            font-size: 15px;
+            color: var(--muted);
+            max-width: 420px;
+            line-height: 1.6;
+            margin-bottom: 28px;
+        }
+        .hero-ctas {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--font-mono);
+            font-size: 13px;
+            font-weight: 500;
+            padding: 12px 22px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all var(--transition);
+            text-decoration: none;
+            letter-spacing: 0.02em;
+            border: 1.5px solid transparent;
+            white-space: nowrap;
+        }
+        .btn-primary {
+            background-color: var(--accent);
+            color: #0D1117;
+            border-color: var(--accent);
+            font-weight: 600;
+        }
+        .btn-primary:hover {
+            background-color: #4cd964;
+            border-color: #4cd964;
+            color: #0D1117;
+            text-decoration: none;
+            box-shadow: 0 0 20px rgba(63, 185, 80, 0.3);
+        }
+        .btn-ghost {
+            background: transparent;
+            color: var(--text);
+            border-color: var(--border);
+        }
+        .btn-ghost:hover {
+            border-color: var(--muted);
+            color: var(--white);
+            text-decoration: none;
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        /* Terminal block */
+        .terminal {
+            background: #0A0E13;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            font-family: var(--font-mono);
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+            max-width: 480px;
+            width: 100%;
+        }
+        .terminal-header {
+            background: #1A1F29;
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid rgba(48, 54, 61, 0.6);
+        }
+        .terminal-dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        .terminal-dot.red {
+            background: #FF5F56;
+        }
+        .terminal-dot.yellow {
+            background: #FFBD2E;
+        }
+        .terminal-dot.green {
+            background: #27C93F;
+        }
+        .terminal-title {
+            margin-left: 8px;
+            font-size: 11px;
+            color: var(--muted);
+            letter-spacing: 0.04em;
+        }
+        .terminal-body {
+            padding: 18px 20px;
+            min-height: 100px;
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--accent);
+            position: relative;
+        }
+        .terminal-prompt {
+            color: var(--muted);
+            user-select: none;
+        }
+        .terminal-cursor {
+            display: inline-block;
+            width: 8px;
+            height: 16px;
+            background: var(--accent);
+            margin-left: 1px;
+            vertical-align: text-bottom;
+            animation: cursor-blink 0.9s steps(1) infinite;
+        }
+        @keyframes cursor-blink {
+            0%,
+            100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0;
+            }
+        }
+        .terminal-text {
+            color: var(--accent);
+        }
+
+        /* Hero responsive */
+        @media (max-width: 768px) {
+            .hero .container {
+                grid-template-columns: 1fr;
+                gap: 28px;
+                text-align: left;
+            }
+            .hero-content .hero-tagline {
+                max-width: 100%;
+            }
+            .hero-ctas {
+                justify-content: flex-start;
+            }
+            .terminal {
+                max-width: 100%;
+            }
+            .hero {
+                min-height: auto;
+                padding-top: 30px;
+                padding-bottom: 30px;
+            }
+            .hero-bg {
+                opacity: 0.2;
+            }
+        }
+
+        /* ============================================================
+           ABOUT SECTION
+           ============================================================ */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+        .about-bio p {
+            margin-bottom: 1em;
+        }
+        .about-bio p:last-child {
+            margin-bottom: 0;
+        }
+        .quick-facts {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+            font-family: var(--font-mono);
+            font-size: 13px;
+            line-height: 1.7;
+            color: var(--text);
+            overflow-x: auto;
+        }
+        .quick-facts .key {
+            color: #79C0FF;
+        }
+        .quick-facts .string {
+            color: #A5D6FF;
+        }
+        .quick-facts .number {
+            color: #FFA657;
+        }
+        .quick-facts .bool {
+            color: #56D364;
+        }
+        .quick-facts .bracket {
+            color: var(--muted);
+        }
+        .quick-facts .punctuation {
+            color: var(--muted);
+        }
+        @media (max-width: 768px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 28px;
+            }
+        }
+
+        /* ============================================================
+           EXPERTISE SECTION (6 cards, 2×3 grid)
+           ============================================================ */
+        .expertise-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        .expertise-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--accent);
+            border-radius: var(--radius);
+            padding: 22px 20px;
+            transition: transform var(--transition), box-shadow var(--transition);
+            position: relative;
+        }
+        .expertise-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+        }
+        .expertise-card .card-icon {
+            font-size: 22px;
+            margin-bottom: 10px;
+            display: block;
+            line-height: 1;
+        }
+        .expertise-card h3 {
+            font-family: var(--font-mono);
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 8px;
+            letter-spacing: -0.01em;
+        }
+        .expertise-card p {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.55;
+        }
+        @media (max-width: 900px) {
+            .expertise-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 560px) {
+            .expertise-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ============================================================
+           PROJECTS SECTION
+           ============================================================ */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        .project-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 22px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transition: transform var(--transition), box-shadow var(--transition);
+        }
+        .project-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+        }
+        .project-card h3 {
+            font-family: var(--font-mono);
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--white);
+        }
+        .badge {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 20px;
+            border: 1px solid;
+            white-space: nowrap;
+        }
+        .badge-shipped {
+            background: var(--accent-dim);
+            color: var(--accent);
+            border-color: var(--accent);
+        }
+        .badge-open-source {
+            background: rgba(210, 153, 34, 0.15);
+            color: var(--amber);
+            border-color: var(--amber);
+        }
+        .badge-in-progress {
+            background: rgba(139, 148, 158, 0.12);
+            color: var(--muted);
+            border-color: var(--muted);
+        }
+        .project-card .project-desc {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.55;
+            flex-grow: 1;
+        }
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .tag {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            background: rgba(48, 54, 61, 0.6);
+            color: var(--muted);
+            padding: 4px 10px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            letter-spacing: 0.03em;
+        }
+        .project-link {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--accent);
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: gap var(--transition);
+        }
+        .project-link:hover {
+            gap: 8px;
+            text-decoration: none;
+            color: #4cd964;
+        }
+        @media (max-width: 900px) {
+            .projects-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 560px) {
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ============================================================
+           TECH STACK SECTION
+           ============================================================ */
+        .stack-group {
+            margin-bottom: 24px;
+        }
+        .stack-group h3 {
+            font-family: var(--font-mono);
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--muted);
+            margin-bottom: 10px;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+        }
+        .stack-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .chip {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            background: var(--surface);
+            color: var(--text);
+            padding: 7px 14px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            letter-spacing: 0.02em;
+            transition: border-color var(--transition), background var(--transition);
+            white-space: nowrap;
+        }
+        .chip:hover {
+            border-color: var(--accent);
+            background: rgba(63, 185, 80, 0.05);
+        }
+
+        /* ============================================================
+           CONTACT SECTION
+           ============================================================ */
+        .contact-intro {
+            font-size: 15px;
+            color: var(--muted);
+            max-width: 560px;
+            margin-bottom: 28px;
+            line-height: 1.6;
+        }
+        .contact-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            max-width: 500px;
+        }
+        .contact-link-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+            text-decoration: none;
+            color: var(--text);
+            font-family: var(--font-mono);
+            font-size: 15px;
+            transition: color var(--transition), padding-left var(--transition);
+            cursor: pointer;
+        }
+        .contact-link-row:hover {
+            color: var(--accent);
+            padding-left: 8px;
+            text-decoration: none;
+        }
+        .contact-link-row .arrow {
+            color: var(--accent);
+            font-size: 18px;
+            transition: transform var(--transition);
+        }
+        .contact-link-row:hover .arrow {
+            transform: translateX(4px);
+        }
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+            animation: pulse-dot 2s ease-in-out infinite;
+        }
+        @keyframes pulse-dot {
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(63, 185, 80, 0.6);
+            }
+            50% {
+                box-shadow: 0 0 0 10px rgba(63, 185, 80, 0);
+            }
+        }
+
+        /* ============================================================
+           FOOTER
+           ============================================================ */
+        .footer {
+            border-top: 1px solid var(--border);
+            padding: 24px 0;
+            text-align: center;
+        }
+        .footer p {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--muted);
+            letter-spacing: 0.03em;
+        }
+
+        /* ============================================================
+           PREFERS-REDUCED-MOTION
+           ============================================================ */
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+            .terminal-cursor {
+                animation: none;
+                opacity: 1;
+            }
+            .expertise-card,
+            .project-card {
+                transition: none;
+            }
+            .expertise-card:hover,
+            .project-card:hover {
+                transform: none;
+                box-shadow: none;
+            }
+            .status-dot {
+                animation: none;
+                box-shadow: 0 0 0 2px rgba(63, 185, 80, 0.35);
+            }
+            .contact-link-row:hover {
+                padding-left: 0;
+            }
+            .contact-link-row:hover .arrow {
+                transform: none;
+            }
+            .project-link:hover {
+                gap: 4px;
+            }
+        }
+
+        /* ============================================================
+           UTILITY
+           ============================================================ */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================================
+    NAVIGATION
+    ============================================================ -->
+    <nav class="nav" role="navigation" aria-label="Main navigation">
+        <div class="container">
+            <a href="#hero" class="nav-logo" aria-label="Alex Chen Home">
+                AC<span>_architect</span>
+            </a>
+            <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links" id="nav-menu" role="menubar">
+                <li role="none"><a href="#about" role="menuitem">About</a></li>
+                <li role="none"><a href="#expertise" role="menuitem">Expertise</a></li>
+                <li role="none"><a href="#projects" role="menuitem">Projects</a></li>
+                <li role="none"><a href="#stack" role="menuitem">Stack</a></li>
+                <li role="none"><a href="#contact" role="menuitem">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ============================================================
+    HERO SECTION
+    ============================================================ -->
+    <section class="hero" id="hero" aria-labelledby="hero-heading">
+        <div class="hero-bg" aria-hidden="true"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 id="hero-heading">Alex Chen</h1>
+                <p class="hero-title">Test Automation Architect</p>
+                <p class="hero-tagline">
+                    I design test frameworks that scale across 50+ engineering teams — turning slow, flaky suites into reliable quality gates that ship with confidence.
+                </p>
+                <div class="hero-ctas">
+                    <a href="#projects" class="btn btn-primary">View Projects</a>
+                    <a href="resume.pdf" class="btn btn-ghost" download>Download Resume</a>
+                </div>
+            </div>
+            <!-- Terminal Block -->
+            <div class="terminal" aria-label="Animated terminal showcasing value proposition" role="img">
+                <div class="terminal-header">
+                    <span class="terminal-dot red" aria-hidden="true"></span>
+                    <span class="terminal-dot yellow" aria-hidden="true"></span>
+                    <span class="terminal-dot green" aria-hidden="true"></span>
+                    <span class="terminal-title">architect@build:~$</span>
+                </div>
+                <div class="terminal-body" id="terminal-body">
+                    <span class="terminal-prompt">&gt; </span>
+                    <span class="terminal-text" id="terminal-text"></span>
+                    <span class="terminal-cursor" id="terminal-cursor" aria-hidden="true"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    ABOUT SECTION
+    ============================================================ -->
+    <section id="about" aria-labelledby="about-heading">
+        <div class="container">
+            <span class="section-label">01</span>
+            <h2 class="section-title" id="about-heading">About</h2>
+            <div class="about-grid">
+                <div class="about-bio body-text">
+                    <p>
+                        I'm a <strong>Test Automation Architect</strong> with 12+ years of experience scaling quality engineering across high-growth SaaS, FinTech, and e-commerce organizations. I don't just write tests — I <strong>design the systems that make testing invisible</strong>, reliable, and fast.
+                    </p>
+                    <p>
+                        I've rebuilt test suites that took 45 minutes to run down to <strong>under 4 minutes</strong>. I care about feedback loops, not checkbox coverage. My work sits at the intersection of developer productivity and production resilience — embedding quality gates into CI/CD pipelines so teams <strong>ship with data, not gut feelings</strong>.
+                    </p>
+                    <p>
+                        I bridge the gap between developers, QA, and product leadership. I speak fluent pipeline, and I have strong opinions on test pyramid strategy, flakiness reduction, and the real ROI of test coverage.
+                    </p>
+                </div>
+                <div class="quick-facts" aria-label="Quick facts about Alex Chen">
+                    <span class="bracket">{</span><br>
+                    &nbsp;&nbsp;<span class="key">"name"</span><span class="punctuation">:</span> <span class="string">"Alex Chen"</span><span class="punctuation">,</span><br>
+                    &nbsp;&nbsp;<span class="key">"years_experience"</span><span class="punctuation">:</span> <span class="number">12</span><span class="punctuation">,</span><br>
+                    &nbsp;&nbsp;<span class="key">"industries"</span><span class="punctuation">:</span> <span class="bracket">[</span><span class="string">"FinTech"</span><span class="punctuation">,</span> <span class="string">"SaaS"</span><span class="punctuation">,</span> <span class="string">"E-commerce"</span><span class="bracket">]</span><span class="punctuation">,</span><br>
+                    &nbsp;&nbsp;<span class="key">"companies_scaled"</span><span class="punctuation">:</span> <span class="number">4</span><span class="punctuation">,</span><br>
+                    &nbsp;&nbsp;<span class="key">"teams_enabled"</span><span class="punctuation">:</span> <span class="number">50</span><span class="punctuation">+</span><span class="punctuation">,</span><br>
+                    &nbsp;&nbsp;<span class="key">"open_source"</span><span class="punctuation">:</span> <span class="bool">true</span><br>
+                    <span class="bracket">}</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    EXPERTISE SECTION
+    ============================================================ -->
+    <section id="expertise" aria-labelledby="expertise-heading">
+        <div class="container">
+            <span class="section-label">02</span>
+            <h2 class="section-title" id="expertise-heading">Core Competencies</h2>
+            <div class="expertise-grid">
+                <!-- Card 1 -->
+                <article class="expertise-card">
+                    <span class="card-icon" aria-hidden="true">🏗️</span>
+                    <h3>Framework Architecture</h3>
+                    <p>Designing scalable, maintainable test automation frameworks from scratch. Layered architecture, reusable fixtures, and clean abstractions that survive team growth and codebase evolution.</p>
+                </article>
+                <!-- Card 2 -->
+                <article class="expertise-card">
+                    <span class="card-icon" aria-hidden="true">⚙️</span>
+                    <h3>CI/CD Integration</h3>
+                    <p>Embedding quality gates directly into GitHub Actions, Jenkins, and GitLab CI pipelines. Tests that run fast, fail fast, and never block a deploy without cause.</p>
+                </article>
+                <!-- Card 3 -->
+                <article class="expertise-card">
+                    <span class="card-icon" aria-hidden="true">🔗</span>
+                    <h3>API &amp; Contract Testing</h3>
+                    <p>REST and GraphQL testing with Pact, Postman, and RestAssured. Consumer-driven contracts that catch integration breaks before they reach staging.</p>
+                </article>
+                <!-- Card 4 -->
+                <article class="expertise-card">
+                    <span class="card-icon" aria-hidden="true">📊</span>
+                    <h3>Performance &amp; Load Testing</h3>
+                    <p>k6, JMeter, and Gatling — finding bottlenecks before production does. Stress-testing microservices so your Black Friday traffic doesn't take down the platform.</p>
+                </article>
+                <!-- Card 5 -->
+                <article class="expertise-card">
+                    <span class="card-icon" aria-hidden="true">👥</span>
+                    <h3>Team Enablement</h3>
+                    <p>Coaching engineers on testing patterns, shift-left culture, and test ownership. Quality is a team sport — I make sure everyone knows the plays.</p>
+                </article>
+                <!-- Card 6 -->
+                <article class="expertise-card">
+                    <span class="card-icon" aria-hidden="true">📈</span>
+                    <h3>Observability &amp; Reporting</h3>
+                    <p>Allure, TestRail, and custom dashboards — making test results actionable. Real-time flakiness tracking, trend analysis, and coverage visualization.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    PROJECTS SECTION
+    ============================================================ -->
+    <section id="projects" aria-labelledby="projects-heading">
+        <div class="container">
+            <span class="section-label">03</span>
+            <h2 class="section-title" id="projects-heading">Projects</h2>
+            <div class="projects-grid">
+                <!-- Project 1 -->
+                <article class="project-card">
+                    <h3>QualityKit</h3>
+                    <span class="badge badge-open-source">OPEN SOURCE</span>
+                    <p class="project-desc">Playwright + TypeScript framework template with built-in reporting, CI config, and intelligent retry logic out of the box. Used by 200+ developers.</p>
+                    <div class="tags">
+                        <span class="tag">Playwright</span>
+                        <span class="tag">TypeScript</span>
+                        <span class="tag">GitHub Actions</span>
+                    </div>
+                    <a href="#" class="project-link">View →</a>
+                </article>
+                <!-- Project 2 -->
+                <article class="project-card">
+                    <h3>Pipeline Health Monitor</h3>
+                    <span class="badge badge-shipped">SHIPPED</span>
+                    <p class="project-desc">Internal dashboard tracking flakiness rates, test duration trends, and coverage gaps across 12 microservices. Reduced flaky test incidents by 70%.</p>
+                    <div class="tags">
+                        <span class="tag">Grafana</span>
+                        <span class="tag">Allure</span>
+                        <span class="tag">Python</span>
+                    </div>
+                    <a href="#" class="project-link">View →</a>
+                </article>
+                <!-- Project 3 -->
+                <article class="project-card">
+                    <h3>Shift-Left Bootcamp</h3>
+                    <span class="badge badge-in-progress">IN PROGRESS</span>
+                    <p class="project-desc">Workshop curriculum and hands-on labs for upskilling dev teams on testing best practices. 8 modules covering unit testing through E2E.</p>
+                    <div class="tags">
+                        <span class="tag">Curriculum</span>
+                        <span class="tag">Workshops</span>
+                        <span class="tag">TypeScript</span>
+                    </div>
+                    <a href="#" class="project-link">View →</a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    TECH STACK SECTION
+    ============================================================ -->
+    <section id="stack" aria-labelledby="stack-heading">
+        <div class="container">
+            <span class="section-label">04</span>
+            <h2 class="section-title" id="stack-heading">Stack</h2>
+            <div class="stack-group">
+                <h3>Languages</h3>
+                <div class="stack-chips">
+                    <span class="chip">TypeScript</span>
+                    <span class="chip">Python</span>
+                    <span class="chip">Java</span>
+                    <span class="chip">Bash</span>
+                </div>
+            </div>
+            <div class="stack-group">
+                <h3>Frameworks</h3>
+                <div class="stack-chips">
+                    <span class="chip">Playwright</span>
+                    <span class="chip">Cypress</span>
+                    <span class="chip">Selenium</span>
+                    <span class="chip">RestAssured</span>
+                    <span class="chip">k6</span>
+                </div>
+            </div>
+            <div class="stack-group">
+                <h3>CI / CD</h3>
+                <div class="stack-chips">
+                    <span class="chip">GitHub Actions</span>
+                    <span class="chip">Jenkins</span>
+                    <span class="chip">GitLab CI</span>
+                    <span class="chip">CircleCI</span>
+                </div>
+            </div>
+            <div class="stack-group">
+                <h3>Tools</h3>
+                <div class="stack-chips">
+                    <span class="chip">Docker</span>
+                    <span class="chip">Allure</span>
+                    <span class="chip">TestRail</span>
+                    <span class="chip">Postman</span>
+                    <span class="chip">Grafana</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    CONTACT SECTION
+    ============================================================ -->
+    <section id="contact" aria-labelledby="contact-heading">
+        <div class="container">
+            <span class="section-label">05</span>
+            <h2 class="section-title" id="contact-heading">Let's Build Better Quality</h2>
+            <p class="status-badge" aria-live="polite">
+                <span class="status-dot" aria-hidden="true"></span> Currently Available
+            </p>
+            <p class="contact-intro">
+                I'm available for consulting, full-time roles, and speaking engagements. If you're looking to scale your test automation strategy — or just want to talk shop about flakiness reduction — reach out.
+            </p>
+            <div class="contact-links">
+                <a href="mailto:alex.chen@example.com" class="contact-link-row">
+                    <span>alex.chen@example.com</span>
+                    <span class="arrow" aria-hidden="true">→</span>
+                </a>
+                <a href="https://github.com/alexchen" class="contact-link-row" target="_blank" rel="noopener noreferrer">
+                    <span>github.com/alexchen</span>
+                    <span class="arrow" aria-hidden="true">→</span>
+                </a>
+                <a href="https://linkedin.com/in/alexchen" class="contact-link-row" target="_blank" rel="noopener noreferrer">
+                    <span>linkedin.com/in/alexchen</span>
+                    <span class="arrow" aria-hidden="true">→</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    FOOTER
+    ============================================================ -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <p>© 2025 Alex Chen — Built with precision.</p>
+        </div>
+    </footer>
+
+    <!-- ============================================================
+    JAVASCRIPT (inline, vanilla, no dependencies)
+    ============================================================ -->
+    <script>
+        (function() {
+            // --- Typewriter Effect ---
+            const terminalTextEl = document.getElementById('terminal-text');
+            const terminalCursor = document.getElementById('terminal-cursor');
+            const textToType =
+                'I turn slow, flaky test suites into fast, reliable quality gates — so teams ship with confidence, not ceremony.';
+            let charIndex = 0;
+            let typewriterInterval = null;
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            function startTypewriter() {
+                if (prefersReducedMotion) {
+                    // Show full text immediately, keep cursor visible but static
+                    terminalTextEl.textContent = textToType;
+                    terminalCursor.style.animation = 'none';
+                    terminalCursor.style.opacity = '1';
+                    return;
+                }
+                // Clear any existing text
+                terminalTextEl.textContent = '';
+                charIndex = 0;
+                // Random base speed between 35ms and 65ms per character
+                const baseSpeed = 45;
+                function typeNextChar() {
+                    if (charIndex < textToType.length) {
+                        terminalTextEl.textContent += textToType.charAt(charIndex);
+                        charIndex++;
+                        // Slight random variation for natural feel
+                        const variation = Math.random() * 30 - 15; // -15 to +15ms
+                        const delay = Math.max(20, baseSpeed + variation);
+                        typewriterInterval = setTimeout(typeNextChar, delay);
+                    } else {
+                        // Typing complete — cursor keeps blinking via CSS
+                        typewriterInterval = null;
+                    }
+                }
+                typewriterInterval = setTimeout(typeNextChar, baseSpeed);
+            }
+
+            // Start typewriter on page load
+            startTypewriter();
+
+            // --- Hamburger Menu Toggle ---
+            const hamburger = document.getElementById('hamburger');
+            const navMenu = document.getElementById('nav-menu');
+
+            function closeMenu() {
+                navMenu.classList.remove('nav-open');
+                hamburger.setAttribute('aria-expanded', 'false');
+            }
+
+            function openMenu() {
+                navMenu.classList.add('nav-open');
+                hamburger.setAttribute('aria-expanded', 'true');
+            }
+
+            hamburger.addEventListener('click', function() {
+                const isOpen = navMenu.classList.contains('nav-open');
+                if (isOpen) {
+                    closeMenu();
+                } else {
+                    openMenu();
+                }
+            });
+
+            // Close menu when a nav link is clicked (mobile)
+            const navLinks = navMenu.querySelectorAll('a');
+            navLinks.forEach(function(link) {
+                link.addEventListener('click', function() {
+                    if (navMenu.classList.contains('nav-open')) {
+                        closeMenu();
+                    }
+                });
+            });
+
+            // Close menu when clicking outside (for accessibility)
+            document.addEventListener('click', function(event) {
+                const isOpen = navMenu.classList.contains('nav-open');
+                if (isOpen && !navMenu.contains(event.target) && !hamburger.contains(event.target)) {
+                    closeMenu();
+                }
+            });
+
+            // Close menu on Escape key
+            document.addEventListener('keydown', function(event) {
+                if (event.key === 'Escape' && navMenu.classList.contains('nav-open')) {
+                    closeMenu();
+                    hamburger.focus(); // Return focus to hamburger
+                }
+            });
+
+            // --- Active nav link highlight on scroll ---
+            const sections = document.querySelectorAll('section[id]');
+            const allNavLinks = document.querySelectorAll('.nav-links a');
+
+            function updateActiveNavLink() {
+                let currentSectionId = '';
+                const scrollPos = window.scrollY + 100;
+                sections.forEach(function(section) {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.offsetHeight;
+                    if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+                        currentSectionId = section.getAttribute('id');
+                    }
+                });
+                allNavLinks.forEach(function(link) {
+                    link.classList.remove('nav-active');
+                    if (link.getAttribute('href') === '#' + currentSectionId) {
+                        link.classList.add('nav-active');
+                    }
+                });
+            }
+
+            // Throttled scroll listener
+            let scrollTicking = false;
+            window.addEventListener('scroll', function() {
+                if (!scrollTicking) {
+                    requestAnimationFrame(function() {
+                        updateActiveNavLink();
+                        scrollTicking = false;
+                    });
+                    scrollTicking = true;
+                }
+            });
+
+            // Initial call
+            updateActiveNavLink();
+
+            // --- Handle prefers-reduced-motion changes ---
+            window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', function(e) {
+                if (e.matches && typewriterInterval) {
+                    clearTimeout(typewriterInterval);
+                    typewriterInterval = null;
+                    terminalTextEl.textContent = textToType;
+                    terminalCursor.style.animation = 'none';
+                    terminalCursor.style.opacity = '1';
+                }
+            });
+
+            console.log('Portfolio ready — Test Automation Architect. All systems green.');
+        })();
+    </script>
+</body>
+</html>
